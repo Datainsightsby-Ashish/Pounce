@@ -1,0 +1,12 @@
+# secrets and personal data - never upload these
+.env
+*.key
+my_details.json
+resumes/
+output/
+*.pdf
+*.docx
+# machine files
+__pycache__/
+node_modules/
+.venv/
