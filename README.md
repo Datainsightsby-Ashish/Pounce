@@ -95,5 +95,14 @@ Wordmark, icon and colours are in [`assets/`](assets/). Fonts: Bricolage Grotesq
 Hanken Grotesk, all under the SIL Open Font License.
 
 ## Licence
-Copyright (c) 2026. All rights reserved. The code is public so it can be read and reviewed. It is not yet
-licensed for reuse; a licence will be added once chosen.
+Pounce is **free for personal and other noncommercial use** under the
+[PolyForm Noncommercial License 1.0.0](LICENSE). You can use it for your own job search, study it, change it
+for yourself and share it with others for free, as long as the licence text and the notice in
+[`LICENSE`](LICENSE) stay with it.
+
+**Not allowed without my written permission:** selling Pounce, putting it inside a paid product or service,
+or using it for a business.
+
+Want to use Pounce commercially (for example in a paid career-coaching service)? Open an issue on this repo.
+
+Copyright (c) 2026 Datainsightsby-Ashish. This is a "source-available" licence, not an open-source one.
