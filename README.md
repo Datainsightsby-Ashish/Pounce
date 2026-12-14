@@ -1,14 +1,8 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/pounce-wordmark-on-dark.svg">
-    <img src="assets/pounce-wordmark.svg" alt="Pounce" width="340">
-  </picture>
+  <img src="assets/social-preview.png" alt="Pounce. You apply. Pounce handles the rest." width="100%">
 </p>
 
-<h3 align="center">You apply. Pounce handles the rest.</h3>
-
 <p align="center">
-Take a breath. Pounce keeps watch while you get ready.<br>
 It finds jobs, scores them against your resumes, tailors a copy of your own resume, and tracks replies,
 all inside your own Google Sheet.<br>
 <b>You review and submit every application. Pounce never applies for you.</b>
