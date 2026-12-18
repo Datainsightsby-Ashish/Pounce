@@ -44,15 +44,61 @@ It saves the tiring legwork. It does not promise interviews or offers.
 - **Job text is treated as data, never as instructions** (prompt-injection defence). Numbers the AI adds that are not in your resume are flagged for you to check.
 - **Cost control.** Pay-as-you-go AI use, with a daily call cap. You decide whether to add credit; nothing is charged automatically unless you turn on auto-reload yourself.
 
+## Free or paid? Pick your AI (about 2 minutes)
+
+Pounce runs on Google Sheets and Apps Script, which are free. The only possible cost is the AI that reads and scores jobs.
+You can run Pounce **for free** with a Google Gemini key, or pay a few rupees a day for Claude.
+
+| | **Free: Google Gemini** | **Paid: Claude** |
+|---|---|---|
+| Cost | ₹0 (Google's free tier) | about ₹0.46 per application in my own use, about ₹2-4 per tailored resume |
+| Setup | free key from Google AI Studio | key from the Anthropic console, with a small prepaid balance |
+| Limits | small daily limits that Google can change | none, you pay as you go |
+| Privacy | Google may use what you send to improve its products | not used to train models on the paid API |
+| Best for | trying Pounce, a few searches a day | heavier use, best resume quality |
+
+**Free setup, 4 steps**
+1. Go to [aistudio.google.com/apikey](https://aistudio.google.com/apikey), sign in and press **Create API key**. Copy it. Keep it private, never paste it in a chat, a post or a screenshot.
+2. In your Pounce Sheet open the **Settings** sheet. Change **AI provider (claude or gemini)** to `gemini`. Leave **Gemini model** as it is (`gemini-3.5-flash-lite`).
+3. Open **Pounce > Setup > 2. Save AI key** and paste the key.
+4. Press **Pounce > Run now**.
+
+**Good to know about the free route**
+- Pounce hides emails and phone numbers before anything is sent to the AI, but your resume text and job text are still sent.
+  Google's free tier may use them to improve its products. If that matters to you, use the paid route.
+- Free limits are small and change, so look at your limits in AI Studio. If you see "limit" or "429" on the **Problems** sheet,
+  lower **Maximum AI calls per day** in **Settings**. Pounce just scores fewer jobs per day and carries on.
+- Pounce waits a few seconds between free calls on purpose, to stay inside Google's per-minute limit.
+- I built and tested Pounce mostly with Claude. Gemini works, but I have not compared resume quality side by side.
+
 ## Quick start (allow an hour or two the first time)
 1. Make a separate Gmail account for job hunting (keeps everything in one place and easy to check).
 2. Put your resumes in Google Docs (one per target role) in one Drive folder.
 3. Create a new Google Sheet, then **Extensions > Apps Script**. Paste `src/Code.gs` and `src/appsscript.json`
    (turn on *Show appsscript.json* in Project Settings).
-4. Reload the Sheet and use the **Job Assistant** menu in this order:
-   **1. Set up sheets**, **2. Save AI key**, **3. Run now**, **4. Turn on automatic runs**.
+4. Reload the Sheet and open **Pounce > Setup (first time only)**. Use it in this order:
+   **1. Set up sheets**, **2. Save AI key** (the key from the free or paid choice above), then **Run now**, then **3. Turn on automatic runs**.
 5. On the **Settings** and **Resumes** sheets add your locations, years of experience and your resume links.
 6. Create job alerts on LinkedIn, Naukri and others, pointed at the job Gmail.
+
+That is all. From then on Pounce runs by itself every few hours. The **Efficiency** sheet is built automatically and
+updates on its own: jobs found, good matches, replies, and what the AI costs per job and per application. It reads a small
+**Usage** sheet that logs token counts only (never job or resume text).
+
+### Everyday use
+- Open **To Apply**. Jobs are listed Fresh first (posted in the last 2 days), then this week, then older. Jobs you
+  mark **Applied** drop to the bottom and turn grey.
+- **Pounce > Tailor resume for selected job** makes an ATS-friendly resume for the row you click.
+- **Pounce > Repair and health check** fills in missing dates, company names and locations from your alert emails,
+  corrects any company that does not match its email, and writes a plain report on the **Health** sheet.
+  It re-reads your alert emails with the AI, so it costs about ₹1-2 each time. Run it when you need it, not all day.
+
+### Known limits (honest list)
+- LinkedIn and Naukri do not give a real posting date to alert emails, so **Posted** is the date of the alert.
+- Some jobs have no location or date because the source never prints one. Open the job link to see it.
+- The AI can occasionally pair a job with the wrong company. Pounce checks this against the email and fixes
+  or blanks it, but glance at the company before you apply.
+- Pounce never applies for you. It finds, scores, tailors and tracks. You press Apply.
 
 > Google will show an "unverified app" screen the first time, because it is your own script. Review the
 > permissions it lists and continue only if you are happy with them.
